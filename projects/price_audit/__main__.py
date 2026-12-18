@@ -6,6 +6,10 @@ from pathlib import Path
 
 
 def read_prices(path):
+    if Path(path).suffix.lower() == '.xlsx':
+        from .workbooks import normalize, read_table
+        header, rows = read_table(Path(path).name, Path(path).read_bytes())
+        return normalize(header, rows, {'sku': 'sku', 'price': 'price', 'name': 'name' if 'name' in header else ''})
     with Path(path).open(encoding='utf-8-sig', newline='') as source:
         sample = source.read(4096)
         source.seek(0)

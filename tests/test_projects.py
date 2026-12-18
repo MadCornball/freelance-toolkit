@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from decimal import Decimal
+from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 from urllib.error import HTTPError, URLError
@@ -84,7 +85,7 @@ class BookingTests(unittest.TestCase):
     def setUp(self):
         self.folder = tempfile.TemporaryDirectory()
         self.addCleanup(self.folder.cleanup)
-        self.store = BookingStore(Path(self.folder.name) / 'bookings.db')
+        self.store = BookingStore(Path(self.folder.name) / 'bookings.db', now=lambda: datetime(2030, 1, 1, 8, tzinfo=timezone.utc))
 
     def payload(self, start='2030-01-01T10:00:00+00:00'):
         return dict(service='consultation', customer='Example', starts_at=start)
