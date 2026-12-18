@@ -1,0 +1,11 @@
+{
+  "title":"Catalog website — sample proposal",
+  "sender":"Demo Studio",
+  "client":"Example Client (fictional)",
+  "currency":"USD",
+  "items":[
+    {"description":"Catalog and search implementation","quantity":"1","unit_price":"350.00"},
+    {"description":"Responsive UI review","quantity":"4","unit_price":"25.00"},
+    {"description":"Deployment checklist","quantity":"1","unit_price":"75.00"}
+  ]
+}

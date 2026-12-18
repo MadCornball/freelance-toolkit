@@ -1,0 +1,31 @@
+{
+  "changes": [
+    {
+      "sku": "BOX-500",
+      "name": "Kraft box 500 ml",
+      "old_price": "5.00",
+      "new_price": "6.50"
+    },
+    {
+      "sku": "CUP-250",
+      "name": "Paper cups 250 ml",
+      "old_price": "52.50",
+      "new_price": "55.00"
+    }
+  ],
+  "unchanged": [
+    "TEA-100"
+  ],
+  "unknown_skus": [
+    {
+      "sku": "NEW-001",
+      "name": "",
+      "price": "12.00"
+    }
+  ],
+  "summary": {
+    "changed": 2,
+    "unchanged": 1,
+    "unknown": 1
+  }
+}
