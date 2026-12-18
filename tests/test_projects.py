@@ -124,7 +124,7 @@ class BookingTests(unittest.TestCase):
             self.assertEqual(db.execute('SELECT count(*) FROM bookings').fetchone()[0], 1)
 
     def test_invalid_body(self):
-        for data in ([], self.payload('2030-01-01T10:00:00'), dict(self.payload(), service={}), dict(self.payload(), customer=12), self.payload('9999-12-31T23:59:00+00:00')):
+        for data in ([], self.payload('2030-01-01T10:00:00'), dict(self.payload(), service={}), dict(self.payload(), customer=12), self.payload('9999-12-31T23:59:00+00:00'), self.payload('9999-12-31T23:59:00-12:00')):
             with self.subTest(data=data): self.assertEqual(self.request(data)[0], '400 Bad Request')
 
     def test_wrong_content_type(self):

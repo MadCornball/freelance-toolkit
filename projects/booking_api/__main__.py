@@ -42,8 +42,8 @@ class BookingStore:
             raise ValueError('starts_at must be an ISO datetime with a timezone') from error
         if start.tzinfo is None or start.utcoffset() is None:
             raise ValueError('A timezone is required')
-        start = start.astimezone(timezone.utc)
         try:
+            start = start.astimezone(timezone.utc)
             end = start + timedelta(minutes=SERVICES[service])
         except OverflowError as error:
             raise ValueError('Booking date is out of range') from error
