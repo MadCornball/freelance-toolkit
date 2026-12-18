@@ -20,3 +20,11 @@ These are portfolio applications, not an audited production platform.
 - Scripts are served with the project; there are no third-party analytics or CDN dependencies.
 
 Before production use: HTTPS/reverse proxy, DNS-rebinding/host validation, secure operational credentials, rate limits, request/resource controls, audit logging, backups, privacy/retention policy and application-specific access roles are required.
+
+## Expanded document, monitoring and analytics tools
+
+- Quote Studio stores one document draft in localStorage only on explicit save. User text is escaped in HTML exports and the sandboxed preview has no scripts. JSON/HTML/PDF exports contain entered client information; handle them accordingly. No remote PDF service is used.
+- Site Watch's local workspace requires a private key and exact hostname allowlist. DNS responses and redirect targets are checked; non-global IPs are refused. There is no DNS-to-socket pinning, so keep it loopback-only and use trusted operator-selected hostnames. The CLI remains an operator-only tool, not a safe public fetch API.
+- The local monitor limits runs to five targets, four workers, ten seconds per HTTP request, three redirect repetitions and a 30-second run cooldown. DNS and redirect chains can make a run longer than one timeout. Latest 100 run records are retained. Credentials/query strings are disallowed in target URLs.
+- Public monitoring previews simulate all checks. Do not use them as evidence of availability.
+- Sales Lens never uploads CSV data. Large reports are bounded by row/file size and a 366-day reporting window. Safe CSV export escapes formula-like text; no financial/tax correctness beyond the documented arithmetic is implied.

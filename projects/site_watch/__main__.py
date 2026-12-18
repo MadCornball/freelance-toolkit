@@ -8,7 +8,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 
-def check_url(url, timeout=5):
+def check_url(url, timeout=5, opener=None):
     parsed = urlsplit(url)
     if parsed.scheme not in ('http', 'https') or not parsed.hostname or parsed.username or parsed.password:
         raise ValueError('Use an HTTP(S) URL without embedded credentials')
@@ -19,7 +19,7 @@ def check_url(url, timeout=5):
     for method in ('HEAD', 'GET'):
         try:
             request = urllib.request.Request(url, method=method, headers={'User-Agent': 'FreelanceToolkit-SiteWatch/1.0'})
-            with urllib.request.urlopen(request, timeout=timeout) as response:
+            with (opener.open(request, timeout=timeout) if opener else urllib.request.urlopen(request, timeout=timeout)) as response:
                 result.update(status=response.status, final_url=response.geturl(), ok=200 <= response.status < 400)
                 if method == 'GET':
                     response.read(1024)  # Never download a complete page or large file.
